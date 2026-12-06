@@ -65,7 +65,7 @@ You need Node.js 26 (see [`.nvmrc`](.nvmrc)), pnpm, and free accounts with [Trig
 
    Or reply that you don't want Patchwren, and the agent cancels the subscription at the end of the trial.
 
-Each `pnpm start-trial` starts a new trial with a new test customer and test clock.
+Each `pnpm start-trial` starts a new trial with a new test customer and test clock. Every trial's first email has the same subject, so your inbox may group them into one thread: reply to the newest message. A reply to a trial that has already ended is logged and ignored.
 
 ## Environment variables
 
@@ -83,6 +83,7 @@ Each `pnpm start-trial` starts a new trial with a new test customer and test clo
 
 - **Trigger.dev** for both webhooks and the agent. A `chat.agent` keeps one durable session per Stripe customer, so the trial warning, every email reply and the payment land in the same conversation.
 - **AI SDK** with **Gemini**. Every model and tool call shows as a span in the Trigger.dev run trace.
+- **One template per email.** The system prompt gives the first email, a reply, the goodbye and the thank-you each a fixed template, and the model only fills in the slots. When the features list doesn't answer a customer's question, the agent says it doesn't know instead of guessing.
 - **Stripe** for the trial, the test clock and the payment. It runs in a sandbox with a test card, so no money moves.
 - **Resend** sends the agent's emails and receives the customer's replies. The reply-to address carries the Stripe customer ID (`trials+cus_...@<id>.resend.app`), which is how a reply finds its conversation.
 - **Patchwren's usage** is a seeded file. In your own product, this is your database or analytics.
@@ -100,7 +101,7 @@ Each `pnpm start-trial` starts a new trial with a new test customer and test clo
 
 ## Tested with
 
-Node.js 26.14, pnpm 11.1.1, `@trigger.dev/sdk` 4.9.3, `ai` 7.1.1, `@ai-sdk/google` 4.0.133, `resend` 6.42.0 and `stripe` 23.2.0. Not yet run end to end.
+Node.js 26.14, pnpm 11.1.1, `@trigger.dev/sdk` 4.9.3, `ai` 7.1.1, `@ai-sdk/google` 4.0.133 with `gemini-3.8-flash`, `resend` 6.42.0 and `stripe` 23.2.0. Last run end to end on 2026-12-06, in the Trigger.dev dev environment: the first email, a reply, the payment and a cancellation.
 
 ## License
 
