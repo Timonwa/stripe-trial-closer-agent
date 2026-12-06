@@ -12,7 +12,7 @@ import { stripeEndpoint } from "./endpoints.ts";
 // AI SDK 7 emits the model and tool spans for the run trace only once this adapter is registered.
 registerTelemetry(new OpenTelemetry());
 
-const model = google(process.env.GEMINI_MODEL ?? "gemini-3.8-flash");
+const model = google(process.env.GEMINI_MODEL || "gemini-3.8-flash");
 
 // One session per Stripe customer: the trial warning and the first paid invoice land in the
 // same conversation as the customer's email replies.
@@ -93,7 +93,7 @@ const send_email = tool({
 
     const reply = conversation.lastReply;
     const { data, error } = await resend.emails.send({
-      from: process.env.RESEND_FROM ?? "Patchwren <onboarding@resend.dev>",
+      from: process.env.RESEND_FROM || "Patchwren <onboarding@resend.dev>",
       to: customer.email,
       replyTo: replyToFor(conversation.customerId, process.env.RESEND_REPLY_TO ?? ""),
       subject: reply ? (/^re:/i.test(reply.subject) ? reply.subject : `Re: ${reply.subject}`) : subject,
