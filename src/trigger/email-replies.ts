@@ -1,4 +1,4 @@
-import { logger, webhook } from "@trigger.dev/sdk";
+import { ApiError, logger, webhook } from "@trigger.dev/sdk";
 import { AgentChat } from "@trigger.dev/sdk/chat";
 import { resend, stripe } from "../lib/clients.ts";
 import { bareAddress, customerIdFrom, stripQuotedReply } from "../lib/email-address.ts";
@@ -35,11 +35,20 @@ export const emailReplies = webhook({
     }
 
     const agent = new AgentChat<typeof trialCloser>({ agent: "trial-closer", id: customerId });
-    await agent.sendAction({
-      type: "email.reply",
-      messageId: event.data.message_id,
-      subject: event.data.subject,
-      text,
-    });
+    try {
+      await agent.sendAction({
+        type: "email.reply",
+        messageId: event.data.message_id,
+        subject: event.data.subject,
+        text,
+      });
+    } catch (error) {
+      // A paid or cancelled trial's session is closed for good (409), so a late reply is only logged.
+      if (error instanceof ApiError && error.status === 409) {
+        logger.info("The trial is already closed", { customerId });
+        return;
+      }
+      throw error;
+    }
   },
 });
