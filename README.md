@@ -4,6 +4,13 @@ Patchwren is a demo changelog app with a 7-day free trial. Three days before a t
 
 It's the example project for a Trigger.dev post on building a trial closer agent with Stripe webhooks.
 
+## Branches
+
+| Branch    | What's in it                                                                                                                                                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `starter` | The project without the agent: Patchwren's product and usage data, the Stripe and Resend clients, the reply-address helpers and the trial scripts. The Trigger.dev guide starts here. |
+| `main`    | The finished project, with the Trigger.dev webhooks and the trial closer agent.                                                                                                       |
+
 ## How it works
 
 1. A test customer starts a 7-day trial with a test card, on a Stripe [test clock](https://docs.stripe.com/billing/testing/test-clocks) so you can move time forward.
@@ -69,15 +76,15 @@ Each `pnpm start-trial` starts a new trial with a new test customer and test clo
 
 ## Environment variables
 
-| Variable                       | Where to find it                                                                                                     |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `STRIPE_SECRET_KEY`            | Stripe Dashboard, in your sandbox → **Developers** → **API keys**. A `sk_test_` key; the scripts refuse a live key.  |
+| Variable                       | Where to find it                                                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `STRIPE_SECRET_KEY`            | Stripe Dashboard, in your sandbox → **Developers** → **API keys**. A `sk_test_` key; the scripts refuse a live key. |
 | `TEST_CUSTOMER_EMAIL`          | The email address on your Resend account. Without a domain of your own, Resend sends only to that address.          |
-| `RESEND_API_KEY`               | Resend → **API keys**, with full access so the agent can read received emails                                        |
-| `RESEND_FROM`                  | Optional. Defaults to `Patchwren <onboarding@resend.dev>`. Change it once you've verified a domain in Resend.        |
-| `RESEND_REPLY_TO`              | Any address at your receiving domain: Resend → **Emails** → **Receiving**, e.g. `trials@<id>.resend.app`             |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | Google AI Studio → **Get API key**                                                                                   |
-| `GEMINI_MODEL`                 | Optional. Defaults to `gemini-3.8-flash`.                                                                            |
+| `RESEND_API_KEY`               | Resend → **API keys**, with full access so the agent can read received emails                                       |
+| `RESEND_FROM`                  | Optional. Defaults to `Patchwren <onboarding@resend.dev>`. Change it once you've verified a domain in Resend.       |
+| `RESEND_REPLY_TO`              | Any address at your receiving domain: Resend → **Emails** → **Receiving**, e.g. `trials@<id>.resend.app`            |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Google AI Studio → **Get API key**                                                                                  |
+| `GEMINI_MODEL`                 | Optional. Defaults to `gemini-3.8-flash`.                                                                           |
 
 ## How it's built
 
@@ -90,14 +97,14 @@ Each `pnpm start-trial` starts a new trial with a new test customer and test clo
 
 ## Scripts
 
-| Script                     | What it does                                                                             |
-| -------------------------- | ---------------------------------------------------------------------------------------- |
-| `pnpm dev`                 | Starts the Trigger.dev dev server                                                        |
-| `pnpm deploy`              | Deploys the tasks to Trigger.dev                                                         |
-| `pnpm start-trial`         | Creates a test customer and a 7-day trial on a new Stripe test clock, in your sandbox    |
-| `pnpm advance-clock <day>` | Moves the latest test clock to that day of the trial: 4 for the warning, 8 for payment   |
-| `pnpm typecheck`           | Type-checks the project                                                                  |
-| `pnpm test`                | Runs the tests for routing replies                                                       |
+| Script                     | What it does                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `pnpm dev`                 | Starts the Trigger.dev dev server                                                      |
+| `pnpm deploy`              | Deploys the tasks to Trigger.dev                                                       |
+| `pnpm start-trial`         | Creates a test customer and a 7-day trial on a new Stripe test clock, in your sandbox  |
+| `pnpm advance-clock <day>` | Moves the latest test clock to that day of the trial: 4 for the warning, 8 for payment |
+| `pnpm typecheck`           | Type-checks the project                                                                |
+| `pnpm test`                | Runs the tests for routing replies                                                     |
 
 ## Tested with
 
