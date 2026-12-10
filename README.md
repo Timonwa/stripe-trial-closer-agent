@@ -100,7 +100,7 @@ Each `pnpm start-trial` starts a new trial with a new test customer and test clo
 | Script                     | What it does                                                                           |
 | -------------------------- | -------------------------------------------------------------------------------------- |
 | `pnpm dev`                 | Starts the Trigger.dev dev server                                                      |
-| `pnpm deploy`              | Deploys the tasks to Trigger.dev                                                       |
+| `pnpm run deploy`          | Deploys the tasks to Trigger.dev                                                       |
 | `pnpm start-trial`         | Creates a test customer and a 7-day trial on a new Stripe test clock, in your sandbox  |
 | `pnpm advance-clock <day>` | Moves the latest test clock to that day of the trial: 4 for the warning, 8 for payment |
 | `pnpm typecheck`           | Type-checks the project                                                                |
